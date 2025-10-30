@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./lib/vue.global.js"></script>
+    <style>
+        #ul{
+            list-style: none;
+            display: flex;
+
+        }
+        #li{
+            flex:1;
+            height: 50px;
+            line-height: 50px;
+        }
+        .active{
+            background: red;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <input type="text" v-model="currentValue">
+        <button @click="addItem">add</button>
+        <ul v-show="this.items.length">
+            <li v-for="(item,index) in items">
+                {{item}}
+                <button @click="delItem(index)">del</button>
+                
+            </li>
+        </ul>
+        <div v-show="!this.items.length">空空如也呢</div>
+        <hr>
+        <ul id="ul">
+            <li id="li" v-for="(data,index) in datalist" :class="currentIndex===index?'active':''"  @click="handler(index)">{{data}}</li>
+        </ul>
+        
+    </div>
+
+    <script>
+       
+        Vue.createApp({
+            data(){
+                return {
+                    items:[11,22,33,44,55],
+                    currentValue:"aaa",
+                    datalist:["首页","列表","我的"],
+                    currentIndex:0
+                }
+            },
+            methods:{
+                addItem(){
+                    if(this.currentValue.length){
+                        this.items.push(this.currentValue)
+                        this.currentValue=''
+                    }else{
+                        return
+                    }
+                },
+                delItem(index){
+                    this.items.splice(index,1)
+                },
+                handler(index){
+                    this.currentIndex=index
+                }
+            }
+         }).mount("#app")
+    </script>
+</body>
+</html>

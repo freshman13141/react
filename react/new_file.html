@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+	</head>
+	<body>
+<div class="container">
+  <!-- 单独输入框 -->
+  <input type="text" class="single-input" placeholder="单独输入框">
+
+  <!-- 输入框+按钮组合 -->
+  <div class="group-container">
+    <input type="text" placeholder="组合输入框"><button class="group-button">搜索</button>
+  </div>
+
+  <!-- 下拉框 -->
+  <select class="dropdown">
+    <option value="">请选择</option>
+    <option value="1">选项1</option>
+    <option value="2">选项2</option>
+  </select>
+</div>
+<style>
+	.container {
+	  display: flex;
+	  justify-content: space-between;
+	  gap: 10px; /* 可选：添加一些间距 */
+	}
+	
+	.container > * {
+	  flex: 1;
+	}
+	
+	/* 第二部分的样式 */
+	.group-container {
+	  display: flex;
+	}
+	
+	.group-container input {
+	  flex: 1; /* 可选：输入框和按钮之间的间距 */
+	}
+	
+	.group-container button {
+	  min-width: 60px; /* 可选：确保按钮有最小宽度 */
+	}
+</style>
+	</body>
+</html>

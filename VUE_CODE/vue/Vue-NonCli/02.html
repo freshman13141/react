@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<!-- <style>
+			/* *{
+				background-color: #272822;
+				color: hotpink;
+			} */
+		</style> -->
+		<script src="lib/vue.global.js"></script>
+	</head>
+	<body>
+		<div id="app">
+			<input type="text" v-model="myInput"/>
+			<ul>
+				<li v-for="(item,index) in test()" :key="item">
+					{{item}}
+				</li>
+			</ul>
+			<hr />
+			
+			<div>
+				<div>
+					用户名：<input type="text" v-model="username"/>
+				</div>
+				<input type="checkbox" v-model="isRemember"/>记住用户名
+				<button @click="handlerLogin">登录</button>
+			</div>
+			
+			<div>
+				 <h2>兴趣爱好</h2>
+				 <input type="checkbox" v-model="checkedList" value="react"/>react
+				 <input type="checkbox" v-model="checkedList" value="vue"/>vue
+				 <input type="checkbox" v-model="checkedList" value="java"/>java
+			</div>
+			<div>
+				<h2>gender</h2>
+				<input type="radio" v-model="select" value="男"/>男
+				<input type="radio" v-model="select" value="女"/>女
+			</div>
+			{{checkedList}}
+			{{select}}
+		</div>
+		
+		
+		<script>
+			Vue.createApp({
+				data() {
+					return {
+						items:["aaa","aab","aac","bba","bbb","bbc","ccc"],
+						myInput:"",
+						username:localStorage.getItem("username"),
+						isRemember:false,
+						checkedList:[],
+						select:""
+					}
+				},
+				methods:{
+					test(){
+						return this.items.filter(item=>item.includes(this.myInput))
+					},
+					handlerLogin(){
+						if(this.isRemember){
+							localStorage.setItem("username",this.username)
+						}
+					}
+				}
+			}).mount("#app")
+		</script>
+		
+	</body>
+</html>

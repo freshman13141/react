@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="icon" href="data:image/x-icon;base64," type="image/x-icon">
+</head>
+<body>
+    <!-- 引入axios -->
+     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+     <script>
+        let article = {
+            title:"明天会更好",
+            category:"生活",
+            time:"2000-01-01",
+            state:"草稿"
+        }
+        /* 发送请求2 */
+        axios.get("http://localhost:8080/article/getAll").then(result=>{
+                console.log(result.data);
+                
+            }).catch(err=>{
+                console.log(err);
+                
+            })
+           /* axios.post("http://localhost:8080/article/add",article).then(result=>{
+                console.log(result.data);
+                
+            }).catch(err=>{
+                console.log(err);
+                
+            }) */
+
+
+        /* 发送请求1 */
+            /* axios({
+                method:"post",
+                url:"http://localhost:8080/article/add",
+                data:article
+            }).then(result=>{
+                console.log(result.data);
+                
+            }).catch(err=>{
+                console.log(err);
+                
+            }) */
+
+     </script>
+</body>
+</html>
